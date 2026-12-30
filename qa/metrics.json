@@ -1,0 +1,9 @@
+{
+  "frames": 225,
+  "fps": 45,
+  "duration": 5,
+  "unreachable": 0,
+  "maxFootTargetError": 1.6653345369377348e-16,
+  "maxPlantedDrift": 2.220446049250313e-16,
+  "maxBoneLengthError": 2.220446049250313e-16
+}
