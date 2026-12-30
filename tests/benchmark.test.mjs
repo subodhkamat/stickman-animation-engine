@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {scheduleFrames} from '../core/timeline.mjs';
+import {frames,benchmarkPose,footAt} from '../actions/benchmark.mjs';
+import {distance} from '../core/anatomy.mjs';
+test('5s and 10s output schedules are half-open, exact 45fps',()=>{for(const d of [5,10]){const f=scheduleFrames(d,45);assert.equal(f.length,d*45);assert.equal(f.at(-1).time,(d*45-1)/45);assert.ok(f.at(-1).time<d)}});
+test('non-grid duration rejected instead of creating duplicated terminal frame',()=>assert.throws(()=>scheduleFrames(.97,45)));
+const data=frames();
+test('all limb lengths remain fixed and coords finite across every rendered pose',()=>{for(const {pose:p} of data){for(const l of Object.values(p.limbs)){for(const [a,b,d] of [[l.hip,l.knee,.405],[l.knee,l.ankle,.405],[l.shoulder,l.elbow,.272],[l.elbow,l.wrist,.246]]){assert.ok([...a,...b].every(Number.isFinite));assert.ok(Math.abs(distance(a,b)-d)<1e-6)}}}});
+test('feet remain reachable and follow planned world positions',()=>{for(const {pose:p} of data){assert.deepEqual(p.errors,[]);for(const l of Object.values(p.limbs)) assert.ok(distance(l.ankle,l.footTarget)<1e-5)}});
+test('continuously planted foot does not drift',()=>{for(let i=1;i<data.length;i++)for(const side of ['L','R']){const a=data[i-1].pose.limbs[side],b=data[i].pose.limbs[side];if(a.planted&&b.planted)assert.ok(distance(a.ankle,b.ankle)<1e-5)}});
+test('walking translates character, turning changes forward direction, reach changes wrist height',()=>{const a=benchmarkPose(0),b=benchmarkPose(3),c=benchmarkPose(3.86),d=benchmarkPose(4.32);assert.ok(b.pelvis[0]-a.pelvis[0]>1.3);assert.ok(Math.abs(c.yaw-b.yaw)>1);assert.ok(d.limbs.R.wrist[1]-c.limbs.R.wrist[1]>.3)});
+test('step starts/ends are continuous and planted between lifts',()=>{for(const side of ['L','R']){for(let t=0;t<5;t+=.01){const a=footAt(side,t),b=footAt(side,t+.001);assert.ok(distance(a.position,b.position)<.006)}}});

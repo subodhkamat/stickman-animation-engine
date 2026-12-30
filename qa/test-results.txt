@@ -1,0 +1,21 @@
+✔ 5s and 10s output schedules are half-open, exact 45fps (5.533234ms)
+✔ non-grid duration rejected instead of creating duplicated terminal frame (0.440233ms)
+✔ all limb lengths remain fixed and coords finite across every rendered pose (26.837007ms)
+✔ feet remain reachable and follow planned world positions (2.515234ms)
+✔ continuously planted foot does not drift (0.343046ms)
+✔ walking translates character, turning changes forward direction, reach changes wrist height (0.413913ms)
+✔ step starts/ends are continuous and planted between lifts (30.569533ms)
+✔ IK preserves both bone lengths (4.970548ms)
+✔ unreachable target clamps (1.052443ms)
+✔ right angle (0.291619ms)
+✔ missing joints rejected (2.186169ms)
+✔ interpolation (1.500718ms)
+✔ slow motion resamples continuous track (1.047997ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 528.355838
